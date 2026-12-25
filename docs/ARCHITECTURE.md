@@ -13,7 +13,7 @@ flowchart TD
     G --> S
 ```
 
-当前只有 FastAPI 应用基础和配置模块；其余模块将在后续阶段实现。
+当前已实现 FastAPI、配置、销售数据模型、迁移、模拟数据与参考统计；Agent、前端、应用状态存储仍待实现。
 
 ## 2. 模块职责（规划）
 
@@ -53,3 +53,7 @@ flowchart TD
 `tests/test_health.py`：健康检查、显式配置、环境变量配置。
 
 `/health` 仅是进程存活检查，不表示数据库或模型服务已就绪；后续根据实际依赖设计 readiness 检查。
+
+## 5. Phase 02 实际实现
+
+`app/db` 提供 ORM 基类与独立连接工厂；`app/sales` 管理销售业务数据、固定数据生成和参考指标。`compose.yaml` 提供开发用 PostgreSQL；`infra/postgres/reader.sql` 在迁移后建立只读角色。应用状态库保留到 Phase 09，不在本阶段创建。FastAPI 启动不自动迁移或写入销售库。未来 Agent 仅获得 reader 连接，不暴露 admin URL。

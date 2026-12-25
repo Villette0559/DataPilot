@@ -2,7 +2,7 @@
 
 面向企业运营及管理人员的垂直领域 AI Agent 产品原型。目标是将自然语言分析需求转化为可验证的数据查询、统计分析、可视化和报告。
 
-**当前状态：Phase 01 — 项目初始化。** 已实现配置管理、FastAPI 应用工厂、存活检查及基础测试。数据库、LLM、Agent、前端均未接入。
+**当前状态：Phase 02 — 企业销售数据基础。** 已实现配置、FastAPI、销售数据模型、Alembic 迁移、模拟数据与参考指标；提供本地 PostgreSQL 和只读权限配置。LLM、Agent、前端均未接入。
 
 ## 本地运行
 
@@ -32,3 +32,16 @@ python -m uvicorn app.main:app --reload --port 8001
 - [阶段路线及验收](docs/DEVELOPMENT.md)
 
 目标技术栈：Python、FastAPI、PostgreSQL、SQLAlchemy、Alembic、LangChain、LangGraph、MCP、SQLGlot、Pandas、React、TypeScript、SSE、ECharts、Pytest、Docker Compose。后续按需引入，非当前依赖。
+
+## Phase 02 数据库初始化
+
+```powershell
+docker compose up -d --wait
+python -m alembic upgrade head
+python -m app.sales.seed
+docker compose exec -T db psql -U datapilot_owner -d datapilot_sales -f /opt/datapilot/reader.sql
+python -m app.sales.verify
+python -m alembic check
+```
+
+见 [Phase 02 指南](docs/PHASE02.md)；仅用于模拟数据，不用于生产。

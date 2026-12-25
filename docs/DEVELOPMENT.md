@@ -2,8 +2,8 @@
 
 | Phase | 交付内容 | 状态 |
 |---|---|---|
-| 01 | 基础应用、配置、文档、测试 | 本次交付源码，待本地验收 |
-| 02 | 业务数据建模、迁移、模拟销售数据 | 规划 |
+| 01 | 基础应用、配置、文档、测试 | 用户本地3项测试通过 |
+| 02 | 业务数据建模、迁移、模拟销售数据 | 本次交付，待 PostgreSQL 本地验收 |
 | 03 | schema、查询、统计工具 | 规划 |
 | 04 | LLM 接入、结构化输出 | 规划 |
 | 05 | LangGraph 基础 Agent | 规划 |
@@ -35,3 +35,7 @@ python -m uvicorn app.main:app --reload --port 8001
 ## 本阶段学习重点
 
 Application Factory、依赖显式注入、Pydantic Settings 配置优先级、pyproject.toml、可编辑安装、存活检查与就绪检查的区别、PRD 与 MVP 边界。
+
+## Phase 02
+
+见 [PHASE02.md](PHASE02.md)：数据模型、指标定义、运行命令和验收。
