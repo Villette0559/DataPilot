@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and OS
+.idea/
+.vscode/
+.trae/
+.DS_Store
+Thumbs.db
+
+# Future runtime output
+*.log
+logs/
+artifacts/
+.local/
+*.db
+*.sqlite3
+node_modules/
