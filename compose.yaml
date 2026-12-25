@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: datapilot_sales
+      POSTGRES_USER: datapilot_owner
+      POSTGRES_PASSWORD: local_owner
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - sales_data:/var/lib/postgresql/data
+      - ./infra/postgres/reader.sql:/opt/datapilot/reader.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datapilot_owner -d datapilot_sales"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  sales_data:
