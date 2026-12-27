@@ -3,8 +3,8 @@
 | Phase | 交付内容 | 状态 |
 |---|---|---|
 | 01 | 基础应用、配置、文档、测试 | 用户本地3项测试通过 |
-| 02 | 业务数据建模、迁移、模拟销售数据 | 本次交付，待 PostgreSQL 本地验收 |
-| 03 | schema、查询、统计工具 | 规划 |
+| 02 | 业务数据建模、迁移、模拟销售数据 | 用户本地15项测试通过，PostgreSQL verify 尚未确认 |
+| 03 | schema、查询、统计工具 | 增量交付，待用户本地验收 |
 | 04 | LLM 接入、结构化输出 | 规划 |
 | 05 | LangGraph 基础 Agent | 规划 |
 | 06 | Text-to-SQL、安全校验 | 规划 |
@@ -39,3 +39,7 @@ Application Factory、依赖显式注入、Pydantic Settings 配置优先级、p
 ## Phase 02
 
 见 [PHASE02.md](PHASE02.md)：数据模型、指标定义、运行命令和验收。
+
+## Phase 03
+
+见 [PHASE03.md](PHASE03.md)。增量包仅含新增及修改文件，解压至原项目根目录。

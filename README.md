@@ -2,7 +2,7 @@
 
 面向企业运营及管理人员的垂直领域 AI Agent 产品原型。目标是将自然语言分析需求转化为可验证的数据查询、统计分析、可视化和报告。
 
-**当前状态：Phase 02 — 企业销售数据基础。** 已实现配置、FastAPI、销售数据模型、Alembic 迁移、模拟数据与参考指标；提供本地 PostgreSQL 和只读权限配置。LLM、Agent、前端均未接入。
+**当前状态：Phase 03 — 数据分析工具层。** 在 Phase 02 的销售数据基础上，新增独立工具注册器、结构化输入契约、业务语义元数据、受控聚合查询及跨期比较。LLM、Agent 编排、前端均未接入。
 
 ## 本地运行
 
@@ -45,3 +45,15 @@ python -m alembic check
 ```
 
 见 [Phase 02 指南](docs/PHASE02.md)；仅用于模拟数据，不用于生产。
+
+## Phase 03 工具演示
+
+在 Phase 02 数据库已初始化且只读账号已授权的前提下：
+
+```powershell
+python -m app.sales.verify
+python -m app.tools.demo
+python -m pytest -q
+```
+
+见 [Phase 03 指南](docs/PHASE03.md)。本阶段无新增第三方依赖。

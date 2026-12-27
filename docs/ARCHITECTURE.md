@@ -13,7 +13,7 @@ flowchart TD
     G --> S
 ```
 
-当前已实现 FastAPI、配置、销售数据模型、迁移、模拟数据与参考统计；Agent、前端、应用状态存储仍待实现。
+当前已实现 FastAPI、配置、销售数据模型、迁移、模拟数据、参考统计及独立工具层；Agent、前端、应用状态存储仍待实现。
 
 ## 2. 模块职责（规划）
 
@@ -57,3 +57,7 @@ flowchart TD
 ## 5. Phase 02 实际实现
 
 `app/db` 提供 ORM 基类与独立连接工厂；`app/sales` 管理销售业务数据、固定数据生成和参考指标。`compose.yaml` 提供开发用 PostgreSQL；`infra/postgres/reader.sql` 在迁移后建立只读角色。应用状态库保留到 Phase 09，不在本阶段创建。FastAPI 启动不自动迁移或写入销售库。未来 Agent 仅获得 reader 连接，不暴露 admin URL。
+
+## 6. Phase 03 实际实现
+
+`app/tools/contracts.py` 定义 Pydantic 工具输入契约；`semantic.py` 提供受控业务元数据；`analytics.py` 将允许的指标及维度映射为 SQLAlchemy 查询；`registry.py` 完成注册、发现、验证、执行、错误封装和 reader engine 注入。PostgreSQL 工具事务显式只读，跨期比较使用可重复读，设置单语句 5 秒超时。SQLite 测试只验证功能，不证明 PostgreSQL 权限。尚未暴露 HTTP/MCP 接口，不接受任意 SQL。
